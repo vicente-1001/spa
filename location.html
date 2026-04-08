@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Nirvana | Localizações</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =============================================
+       RESET & VARIÁVEIS GLOBAIS
+    ============================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #F8F5F0;
+      --dark: #1A1714;
+      --gold: #B8965A;
+      --muted: #7A7066;
+      --light: #EDE9E3;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      font-weight: 300;
+    }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: var(--cream);
+      border-bottom: 0.5px solid rgba(26, 23, 20, 0.15);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.15em;
+      font-weight: 300;
+      color: var(--dark);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dark);
+      text-decoration: none;
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 1; }
+
+    .nav-links a.active {
+      opacity: 1;
+      color: var(--gold);
+      border-bottom: 0.5px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    .btn-book {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 0.55rem 1.4rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .btn-book:hover { background: var(--gold); }
+
+    /* =============================================
+       HERO DA PÁGINA
+    ============================================= */
+    .page-hero {
+      position: relative;
+      min-height: 42vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.squarespace-cdn.com/content/v1/5a87961cbe42d637c54cab93/1634304439958-L2FDQZL0V3YQXPNVHWVY/chiado-lisbon.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.38);
+    }
+
+    .page-hero > *:not(.page-hero-bg) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .divider {
+      width: 40px;
+      height: 0.5px;
+      background: var(--gold);
+      margin: 0 auto 1.5rem;
+    }
+
+    .page-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .page-hero p {
+      font-size: 0.88rem;
+      color: rgba(248, 245, 240, 0.7);
+      max-width: 560px;
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+
+    .btn-hero {
+      background: var(--gold);
+      color: var(--cream);
+      padding: 0.85rem 2.4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .btn-hero:hover { background: var(--cream); color: var(--dark); }
+
+    /* =============================================
+       BARRA DE NAVEGAÇÃO POR CIDADE
+    ============================================= */
+    .city-nav {
+      background: var(--dark);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .city-btn {
+      background: transparent;
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(248, 245, 240, 0.5);
+      padding: 1.1rem 2.5rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.25s;
+    }
+
+    .city-btn:hover { color: var(--cream); }
+
+    .city-btn.active {
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    /* =============================================
+       SECÇÃO PRINCIPAL: MAPA + LISTA
+    ============================================= */
+    .locations-main {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      min-height: 600px;
+    }
+
+    /* --- Lista de unidades (lado esquerdo) --- */
+    .locations-list {
+      padding: 3rem 2.5rem;
+      background: var(--cream);
+      overflow-y: auto;
+      max-height: 700px;
+    }
+
+    .city-section {
+      display: none; /* escondido por padrão */
+    }
+
+    .city-section.visible {
+      display: block;
+    }
+
+    .city-title {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 0.5px solid rgba(26, 23, 20, 0.1);
+    }
+
+    .location-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 1rem;
+      padding: 1.5rem 0;
+      border-bottom: 0.5px solid rgba(26, 23, 20, 0.08);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .location-item:hover { background: rgba(184, 150, 90, 0.04); }
+
+    .location-item.selected {
+      background: rgba(184, 150, 90, 0.06);
+    }
+
+    .location-item.selected .loc-name {
+      color: var(--gold);
+    }
+
+    .loc-type {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .loc-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 300;
+      margin-bottom: 0.4rem;
+      transition: color 0.2s;
+    }
+
+    .loc-address {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .loc-phone {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .loc-phone a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .loc-phone a:hover { color: var(--gold); }
+
+    .btn-loc-book {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 0.5rem 1.1rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      white-space: nowrap;
+      transition: background 0.2s;
+      margin-top: 0.3rem;
+    }
+
+    .btn-loc-book:hover { background: var(--gold); }
+
+    /* --- Mapa (lado direito) --- */
+    .map-container {
+      position: sticky;
+      top: 72px;
+      height: 700px;
+      background: var(--light);
+      overflow: hidden;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Placeholder quando mapa não está disponível */
+    .map-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: var(--light);
+    }
+
+    .map-placeholder span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      color: rgba(184, 150, 90, 0.3);
+    }
+
+    .map-placeholder p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* =============================================
+       CARDS VISUAIS POR CIDADE
+    ============================================= */
+    .cities-showcase {
+      padding: 5rem 2rem;
+      background: var(--light);
+    }
+
+    .showcase-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .showcase-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .showcase-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+    }
+
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .city-card {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .city-card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.6s ease;
+      filter: brightness(0.7);
+    }
+
+    .city-card:hover .city-card-bg {
+      transform: scale(1.06);
+      filter: brightness(0.55);
+    }
+
+    .city-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,23,20,0.85) 0%, rgba(26,23,20,0.1) 60%);
+    }
+
+    .city-card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem;
+      z-index: 1;
+    }
+
+    .city-card-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .city-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .city-card-count {
+      font-size: 0.72rem;
+      color: rgba(248, 245, 240, 0.6);
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    .city-card-link {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 0.5px solid rgba(184, 150, 90, 0.4);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+
+    .city-card-link:hover { color: var(--cream); }
+
+    /* =============================================
+       SECÇÃO DE HORÁRIOS
+    ============================================= */
+    .hours-section {
+      background: var(--dark);
+      padding: 5rem 2rem;
+    }
+
+    .hours-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .hours-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--cream);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .hours-sub {
+      font-size: 0.85rem;
+      color: rgba(248,245,240,0.5);
+      text-align: center;
+      max-width: 440px;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hours-card {
+      background: var(--dark);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .hours-day {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+    }
+
+    .hours-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+
+    .hours-note {
+      font-size: 0.72rem;
+      color: rgba(248,245,240,0.4);
+      margin-top: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* =============================================
+       CTA FINAL
+    ============================================= */
+    .cta-section {
+      padding: 5rem 2rem;
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .cta-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .cta-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 0.9rem 2.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .btn-dark:hover { background: var(--gold); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+      padding: 0.9rem 2.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 0.5px solid rgba(26,23,20,0.4);
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { background: var(--dark); color: var(--cream); }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 4rem 3rem 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+
+    .footer-desc {
+      font-size: 0.8rem;
+      color: rgba(248,245,240,0.5);
+      line-height: 1.8;
+    }
+
+    .footer-heading {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.6rem; }
+
+    .footer-links a {
+      font-size: 0.78rem;
+      color: rgba(248,245,240,0.55);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      background: var(--dark);
+      padding: 1.2rem 3rem;
+      border-top: 0.5px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: rgba(248,245,240,0.35);
+      letter-spacing: 0.08em;
+    }
+
+    /* =============================================
+       RESPONSIVO
+    ============================================= */
+    @media (max-width: 900px) {
+      .locations-main {
+        grid-template-columns: 1fr;
+      }
+
+      .map-container {
+        position: relative;
+        top: 0;
+        height: 350px;
+      }
+
+      .cities-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .city-card { height: 260px; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      footer { grid-template-columns: 1fr 1fr; padding: 3rem 1.5rem 2rem; }
+      .footer-bottom { padding: 1rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+      .city-nav { overflow-x: auto; justify-content: flex-start; }
+      .city-btn { padding: 1rem 1.5rem; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <a href="index.html" class="logo">Urban Nirvana</a>
+
+    <ul class="nav-links">
+      <li><a href="services.html">Serviços</a></li>
+      <li><a href="location.html" class="active">Localizações</a></li>
+      <li><a href="sobre.html">Sobre Nós</a></li>
+      <li><a href="#">Carreiras</a></li>
+    </ul>
+    <button class="btn-book">Marcar Agora</button>
+  </nav>
+
+  <!-- ===== HERO DA PÁGINA ===== -->
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <p class="hero-label">Estamos Perto de Si</p>
+    <div class="divider"></div>
+    <h1>As Nossas<br /><em style="font-style:italic; color:var(--gold);">Localizações</em></h1>
+    <p>
+      Todos merecem uma massagem incrível ou um visual deslumbrante, sem complicações.
+      Encontre a unidade Urban Nirvana mais próxima e marque já a sua visita.
+    </p>
+    <button class="btn-hero">Marcar Consulta</button>
+  </div>
+
+  <!-- ===== NAVEGAÇÃO POR CIDADE ===== -->
+  <div class="city-nav">
+    <button class="city-btn active" data-city="lisboa" onclick="switchCity('lisboa', this)">Lisboa</button>
+    <button class="city-btn" data-city="porto" onclick="switchCity('porto', this)">Porto</button>
+    <button class="city-btn" data-city="braga" onclick="switchCity('braga', this)">Braga</button>
+    <button class="city-btn" data-city="coimbra" onclick="switchCity('coimbra', this)">Coimbra</button>
+  </div>
+
+  <!-- ===== MAPA + LISTA DE UNIDADES ===== -->
+  <div class="locations-main">
+
+    <!-- Lista de unidades -->
+    <div class="locations-list">
+
+      <!-- LISBOA -->
+      <div class="city-section visible" id="city-lisboa">
+        <p class="city-title">Lisboa — 3 Unidades</p>
+
+        <div class="location-item selected" onclick="selectLocation(this, 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3113.2!2d-9.1427!3d38.7109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDQyJzM5LjIiTiA5wrAwOCczNy43Ilc!5e0!3m2!1spt!2spt!4v1')">
+          <div>
+            <p class="loc-type">Spa</p>
+            <p class="loc-name">Spa Chiado</p>
+            <p class="loc-address">Rua Garrett, 45<br />1200-205 Lisboa</p>
+            <p class="loc-phone"><a href="tel:+351213456789">+351 213 456 789</a></p>
+          </div>
+          <button class="btn-loc-book">Marcar</button>
+        </div>
+
+        <div class="location-item" onclick="selectLocation(this, 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3112.5!2d-9.0940!3d38.7661!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDQ1JzU4LjAiTiA5wrAwNSczMy44Ilc!5e0!3m2!1spt!2spt!4v1')">
+          <div>
+            <p class="loc-type">Salão de Beleza</p>
+            <p class="loc-name">Salão Parque das Nações</p>
+            <p class="loc-address">Av. Dom João II, 12<br />1990-083 Lisboa</p>
+            <p class="loc-phone"><a href="tel:+351213987654">+351 213 987 654</a></p>
+          </div>
+          <button class="btn-loc-book">Marcar</button>
+        </div>
+
+        <div class="location-item" onclick="selectLocation(this, 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3114.8!2d-9.1600!3d38.7230!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDQzJzIyLjgiTiA5wrAwOSczMzguMCJX!5e0!3m2!1spt!2spt!4v1')">
+          <div>
+            <p class="loc-type">Spa &amp; Salão</p>
+            <p class="loc-name">Spa &amp; Salão Belém</p>
+            <p class="loc-address">Rua de Belém, 23<br />1300-085 Lisboa</p>
+            <p class="loc-phone"><a href="tel:+351213111222">+351 213 111 222</a></p>
+          </div>
+          <button class="btn-loc-book">Marcar</button>
+        </div>
+      </div>
+
+      <!-- PORTO -->
+      <div class="city-section" id="city-porto">
+        <p class="city-title">Porto — 2 Unidades</p>
+
+        <div class="location-item selected" onclick="selectLocation(this, 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3004.5!2d-8.6500!3d41.1620!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDA5JzQzLjIiTiA4wrAzOScwMC4wIlc!5e0!3m2!1spt!2spt!4v1')">
+          <div>
+            <p class="loc-type">Spa &amp; Salão</p>
+            <p class="loc-name">Spa &amp; Salão Boavista</p>
+            <p class="loc-address">Av. da Boavista, 300<br />4100-120 Porto</p>
+            <p class="loc-phone"><a href="tel:+351222345678">+351 222 345 678</a></p>
+          </div>
+          <button class="btn-loc-book">Marcar</button>
+        </div>
+
+        <div class="location-item" onclick="selectLocation(this, 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3004.2!2d-8.6100!3d41.1490!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDA4JzU2LjQiTiA4wrAzNiczMy42Ilc!5e0!3m2!1spt!2spt!4v1')">
+          <div>
+            <p class="loc-type">Spa</p>
+            <p class="loc-name">Spa Baixa do Porto</p>
+            <p class="loc-address">Rua das Flores, 98<br />4050-262 Porto</p>
+            <p class="loc-phone"><a href="tel:+351222111333">+351 222 111 333</a></p>
+          </div>
+          <button class="btn-loc-book">Marcar</button>
+        </div>
+      </div>
+
+      <!-- BRAGA -->
+      <div class="city-section" id="city-braga">
+        <p class="city-title">Braga — 1 Unidade</p>
+
+        <div class="location-item selected" onclick="selectLocation(this, 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2988.5!2d-8.4260!3d41.5490!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDMyJzU2LjQiTiA4wrAyNSczMy42Ilc!5e0!3m2!1spt!2spt!4v1')">
+          <div>
+            <p class="loc-type">Spa &amp; Salão</p>
+            <p class="loc-name">Spa Braga Centro</p>
+            <p class="loc-address">Rua do Souto, 78<br />4700-441 Braga</p>
+            <p class="loc-phone"><a href="tel:+351253678910">+351 253 678 910</a></p>
+          </div>
+          <button class="btn-loc-book">Marcar</button>
+        </div>
+      </div>
+
+      <!-- COIMBRA -->
+      <div class="city-section" id="city-coimbra">
+        <p class="city-title">Coimbra — 1 Unidade</p>
+
+        <div class="location-item selected" onclick="selectLocation(this, 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.5!2d-8.4290!3d40.2090!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDEyJzMyLjQiTiA4wrAyNSczMy42Ilc!5e0!3m2!1spt!2spt!4v1')">
+          <div>
+            <p class="loc-type">Spa &amp; Salão</p>
+            <p class="loc-name">Spa Coimbra Baixa</p>
+            <p class="loc-address">Rua Ferreira Borges, 55<br />3000-175 Coimbra</p>
+            <p class="loc-phone"><a href="tel:+351239456123">+351 239 456 123</a></p>
+          </div>
+          <button class="btn-loc-book">Marcar</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mapa Google Maps -->
+    <div class="map-container">
+      <iframe
+        id="map-frame"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24906.8!2d-9.1500!3d38.7100!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd19331a61e4f33b%3A0x400ebbde49036d0!2sChiado%2C%20Lisboa!5e0!3m2!1spt!2spt!4v1700000000000"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa Urban Nirvana"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- ===== CARDS VISUAIS POR CIDADE ===== -->
+  <section class="cities-showcase">
+    <p class="showcase-label">Portugal</p>
+    <div class="divider"></div>
+    <h2 class="showcase-title">Explore as Nossas Cidades</h2>
+    <p class="showcase-sub">De Lisboa ao Porto, estamos onde precisa de nós.</p>
+
+    <div class="cities-grid">
+
+      <div class="city-card">
+        <div class="city-card-bg" style="background-image: url('https://images.squarespace-cdn.com/content/v1/5a87961cbe42d637c54cab93/1634304439958-L2FDQZL0V3YQXPNVHWVY/chiado-lisbon.jpg');"></div>
+        <div class="city-card-overlay"></div>
+        <div class="city-card-content">
+          <p class="city-card-label">Capital</p>
+          <h3 class="city-card-name">Lisboa</h3>
+          <p class="city-card-count">3 unidades disponíveis</p>
+          <a href="#" class="city-card-link" onclick="switchCity('lisboa', document.querySelector('[data-city=lisboa]')); return false;">Ver unidades →</a>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-bg" style="background-image: url('https://artchitectours.com/wp-content/uploads/2019/07/Porto-Boavista-Photo-Tour.jpg');"></div>
+        <div class="city-card-overlay"></div>
+        <div class="city-card-content">
+          <p class="city-card-label">Norte</p>
+          <h3 class="city-card-name">Porto</h3>
+          <p class="city-card-count">2 unidades disponíveis</p>
+          <a href="#" class="city-card-link" onclick="switchCity('porto', document.querySelector('[data-city=porto]')); return false;">Ver unidades →</a>
+        </div>
+      </div>
+
+      <div class="city-card">
+        <div class="city-card-bg" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Braga_Cathedral.jpg/1200px-Braga_Cathedral.jpg');"></div>
+        <div class="city-card-overlay"></div>
+        <div class="city-card-content">
+          <p class="city-card-label">Minho</p>
+          <h3 class="city-card-name">Braga</h3>
+          <p class="city-card-count">1 unidade disponível</p>
+          <a href="#" class="city-card-link" onclick="switchCity('braga', document.querySelector('[data-city=braga]')); return false;">Ver unidades →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== HORÁRIOS ===== -->
+  <section class="hours-section">
+    <p class="hours-label">Estamos Abertos</p>
+    <div class="divider"></div>
+    <h2 class="hours-title">Horário de Funcionamento</h2>
+    <p class="hours-sub">Os horários podem variar ligeiramente consoante a unidade. Consulte a sua unidade local para confirmar.</p>
+
+    <div class="hours-grid">
+      <div class="hours-card">
+        <p class="hours-day">Segunda a Sexta</p>
+        <p class="hours-time">09:00 — 20:00</p>
+        <p class="hours-note">Última marcação às 19h</p>
+      </div>
+      <div class="hours-card">
+        <p class="hours-day">Sábado</p>
+        <p class="hours-time">09:00 — 18:00</p>
+        <p class="hours-note">Última marcação às 17h</p>
+      </div>
+      <div class="hours-card">
+        <p class="hours-day">Domingo</p>
+        <p class="hours-time">10:00 — 16:00</p>
+        <p class="hours-note">Apenas com marcação</p>
+      </div>
+      <div class="hours-card">
+        <p class="hours-day">Feriados</p>
+        <p class="hours-time">Consulte</p>
+        <p class="hours-note">Horário especial</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA FINAL ===== -->
+  <section class="cta-section">
+    <p class="cta-label">Pronto para Relaxar?</p>
+    <div class="divider"></div>
+    <h2 class="cta-title">Marque a Sua Consulta</h2>
+    <p class="cta-sub">Escolha a unidade mais próxima e deixe-nos tratar de si. A sua escapadela começa com um clique.</p>
+    <div class="cta-btns">
+      <button class="btn-dark">Marcar Agora</button>
+      <button class="btn-outline">Ver Serviços</button>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div>
+      <div class="footer-logo">Urban Nirvana</div>
+      <p class="footer-desc">Comprometidos em fornecer serviços especializados e profissionais de spa e salão. A felicidade interior leva à beleza exterior.</p>
+    </div>
+    <div>
+      <p class="footer-heading">Spa</p>
+      <ul class="footer-links">
+        <li><a href="#">Cuidados de Pele</a></li>
+        <li><a href="#">Massagens</a></li>
+        <li><a href="#">Tratamentos Corporais</a></li>
+        <li><a href="#">Pré-Natal</a></li>
+        <li><a href="#">Depilação</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Salão</p>
+      <ul class="footer-links">
+        <li><a href="#">Penteados</a></li>
+        <li><a href="#">Coloração</a></li>
+        <li><a href="#">Corte</a></li>
+        <li><a href="#">Tratamentos</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Empresa</p>
+      <ul class="footer-links">
+        <li><a href="#">Sobre Nós</a></li>
+        <li><a href="#">Carreiras</a></li>
+        <li><a href="#">Vales Oferta</a></li>
+        <li><a href="#">Pontos de Fidelidade</a></li>
+        <li><a href="#">Política de Privacidade</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Urban Nirvana. Todos os direitos reservados.</span>
+    <span class="footer-copy">Spa &amp; Salão de Beleza — Portugal</span>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    /* --------------------------------------------------
+       Troca de cidade — mostra/esconde secções
+    -------------------------------------------------- */
+    function switchCity(cityId, clickedBtn) {
+      // Atualiza botões da barra de cidades
+      document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
+      // O btn pode ser o elemento clicado ou encontrado via data-city
+      const targetBtn = document.querySelector(`[data-city="${cityId}"]`);
+      if (targetBtn) targetBtn.classList.add('active');
+
+      // Mostra/esconde secções de cidade
+      document.querySelectorAll('.city-section').forEach(sec => sec.classList.remove('visible'));
+      const section = document.getElementById('city-' + cityId);
+      if (section) section.classList.add('visible');
+
+      // Faz scroll suave para a lista
+      document.querySelector('.locations-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Seleciona o primeiro item da cidade automaticamente
+      const firstItem = section ? section.querySelector('.location-item') : null;
+      if (firstItem) {
+        document.querySelectorAll('.location-item').forEach(i => i.classList.remove('selected'));
+        firstItem.classList.add('selected');
+      }
+
+      // Mapas por cidade
+      const cityMaps = {
+        lisboa:  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24906.8!2d-9.1500!3d38.7100!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd19331a61e4f33b%3A0x400ebbde49036d0!2sChiado%2C%20Lisboa!5e0!3m2!1spt!2spt!4v1700000000000',
+        porto:   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12008.5!2d-8.6500!3d41.1570!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd2465d8f2a9b06b%3A0xa00ebbde49036d0!2sBoavista%2C%20Porto!5e0!3m2!1spt!2spt!4v1700000000001',
+        braga:   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12008.5!2d-8.4260!3d41.5450!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd24f9b7f2a9b06b%3A0xa00ebbde49036d1!2sBraga!5e0!3m2!1spt!2spt!4v1700000000002',
+        coimbra: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12008.5!2d-8.4290!3d40.2090!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd22f80c7db9a5c9%3A0xa00ebbde49036d2!2sCoimbra!5e0!3m2!1spt!2spt!4v1700000000003'
+      };
+
+      const mapFrame = document.getElementById('map-frame');
+      if (mapFrame && cityMaps[cityId]) {
+        mapFrame.src = cityMaps[cityId];
+      }
+    }
+
+    /* --------------------------------------------------
+       Selecionar localização individual — destaca item
+    -------------------------------------------------- */
+    function selectLocation(el, mapSrc) {
+      // Remove seleção anterior
+      document.querySelectorAll('.location-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+
+      // Atualiza o mapa se foi passado um src
+      if (mapSrc) {
+        const mapFrame = document.getElementById('map-frame');
+        if (mapFrame) mapFrame.src = mapSrc;
+      }
+    }
+  </script>
+
+</body>
+</html>
